@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iPhone Pro</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;
+ background:linear-gradient(160deg,#171923,#050609);
+ color:white;font-family:Arial,sans-serif;
+ display:flex;align-items:center;justify-content:center;
+ padding:22px
+}
+.card{
+ width:100%;max-width:390px;
+ background:#11141d;border:1px solid #303542;
+ border-radius:25px;padding:30px 23px;
+ text-align:center;box-shadow:0 20px 60px #0008
+}
+.logo{font-size:48px;margin-bottom:8px}
+h1{font-size:29px;margin:8px}
+.sub{color:#929bad;font-size:14px}
+.status{
+ margin:27px 0;padding:13px;
+ background:#1b202c;border-radius:12px;
+ color:#65d99a;font-size:13px
+}
+button{
+ width:100%;padding:17px;border:0;
+ border-radius:13px;font-size:16px;
+ font-weight:bold;cursor:pointer
+}
+.main{
+ background:linear-gradient(90deg,#356bff,#754dff);
+ color:white
+}
+.cancel{background:#272d39;color:white;margin-top:12px}
+.info{
+ margin-top:23px;color:#929bad;
+ font-size:12px;line-height:1.7
+}
+#result{
+ display:none;margin-top:20px;padding:16px;
+ background:#202838;border-radius:14px;
+ line-height:1.7;font-size:14px
+}
+</style>
+</head>
+<body>
+<div class="card">
+ <div class="logo"></div>
+ <h1>iPhone Pro</h1>
+ <p class="sub">Professionelle Geräteverwaltung</p>
+
+ <div class="status">● Gerät nicht verbunden</div>
+
+ <h3>Ausschaltanfrage</h3>
+ <p class="sub">Möchtest du dein iPhone ausschalten?</p>
+
+ <button class="main" onclick="requestPowerOff()">
+  Ausschalten
+ </button>
+
+ <button class="cancel" onclick="cancelRequest()">
+  Abbrechen
+ </button>
+
+ <div id="result"></div>
+
+ <p class="info">
+  Sichere Bedienung mit deiner Zustimmung.<br>
+  Diese Webseite überträgt keine Gerätedaten
+  und kann dein iPhone nicht automatisch ausschalten.
+ </p>
+</div>
+
+<script>
+function requestPowerOff(){
+ if(confirm("Möchtest du dein iPhone wirklich ausschalten?")){
+  document.getElementById("result").style.display="block";
+  document.getElementById("result").innerHTML=
+  "<b>Bestätigung erhalten!</b><br><br>"+
+  "Halte die Seitentaste und eine Lautstärketaste gedrückt. "+
+  "Ziehe anschließend den Schieberegler 'Ausschalten'.";
+ }
+}
+function cancelRequest(){
+ document.getElementById("result").style.display="none";
+}
+</script>
+</body>
+</html>
